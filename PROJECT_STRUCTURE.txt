@@ -1,0 +1,138 @@
+email-intelligence-mvp/
+│
+├── README.md                          # Main project documentation
+├── QUICKSTART.md                      # 5-minute setup guide
+├── IMPLEMENTATION_SUMMARY.md          # Complete implementation details
+├── LICENSE                            # MIT License
+├── .gitignore                         # Git ignore rules
+│
+├── backend/                           # AWS Lambda Backend (Python 3.11)
+│   ├── README.md                      # Backend documentation
+│   ├── requirements.txt               # Python dependencies
+│   ├── deploy.sh                      # Deployment automation script
+│   │
+│   ├── src/                           # Source code
+│   │   ├── lambdas/                   # Lambda handlers
+│   │   │   ├── __init__.py
+│   │   │   ├── auth_handler.py        # OAuth token exchange
+│   │   │   ├── query_handler.py       # Email query processing
+│   │   │   └── health_handler.py      # Health check endpoint
+│   │   │
+│   │   ├── core/                      # Core business logic
+│   │   │   ├── __init__.py
+│   │   │   ├── gmail_client.py        # Gmail API integration
+│   │   │   ├── attachment_parser.py   # PDF/DOCX/TXT parsing
+│   │   │   ├── query_processor.py     # Query orchestration
+│   │   │   └── token_manager.py       # DynamoDB token storage
+│   │   │
+│   │   ├── services/                  # External services
+│   │   │   ├── __init__.py
+│   │   │   ├── llm_service.py         # LLM abstraction (Anthropic)
+│   │   │   └── secrets_service.py     # AWS Secrets Manager
+│   │   │
+│   │   └── utils/                     # Utilities
+│   │       ├── __init__.py
+│   │       ├── security.py            # Encryption, hashing
+│   │       ├── validators.py          # Input validation
+│   │       └── response.py            # API response formatting
+│   │
+│   ├── infrastructure/                # Infrastructure as Code
+│   │   └── cloudformation-template.yaml  # AWS CloudFormation
+│   │
+│   └── tests/                         # Unit and integration tests
+│       └── (test files here)
+│
+├── android/                           # Android Application
+│   └── EmailIntelligence/
+│       ├── README.md                  # Android documentation
+│       ├── build.gradle.kts           # Root build config
+│       ├── settings.gradle.kts
+│       ├── gradle.properties
+│       │
+│       └── app/
+│           ├── build.gradle.kts       # App build config
+│           ├── proguard-rules.pro
+│           │
+│           └── src/
+│               ├── main/
+│               │   ├── AndroidManifest.xml
+│               │   │
+│               │   ├── java/com/email/intelligence/
+│               │   │   ├── MainActivity.kt              # Main activity
+│               │   │   ├── EmailIntelligenceApp.kt     # Application class
+│               │   │   │
+│               │   │   ├── ui/                         # UI layer (Compose)
+│               │   │   │   ├── screens/                # Main screens
+│               │   │   │   ├── components/             # Reusable components
+│               │   │   │   ├── theme/                  # Material 3 theme
+│               │   │   │   └── navigation/             # Navigation graph
+│               │   │   │
+│               │   │   ├── data/                       # Data layer
+│               │   │   │   ├── models/
+│               │   │   │   │   └── Models.kt           # Data classes
+│               │   │   │   ├── SessionManager.kt       # Session storage
+│               │   │   │   └── EmailRepository.kt      # Data operations
+│               │   │   │
+│               │   │   ├── network/                    # Network layer
+│               │   │   │   ├── ApiService.kt           # Retrofit interface
+│               │   │   │   └── NetworkModule.kt        # Hilt module
+│               │   │   │
+│               │   │   └── auth/                       # Authentication
+│               │   │       └── GoogleAuthManager.kt    # OAuth manager
+│               │   │
+│               │   └── res/                            # Android resources
+│               │       ├── layout/
+│               │       ├── values/
+│               │       │   ├── strings.xml
+│               │       │   ├── colors.xml
+│               │       │   └── themes.xml
+│               │       └── drawable/
+│               │
+│               ├── test/                               # Unit tests
+│               └── androidTest/                        # Instrumented tests
+│
+└── docs/                              # Documentation
+    ├── PRIVACY.md                     # Privacy Policy (required)
+    ├── TERMS.md                       # Terms of Service (required)
+    ├── SETUP.md                       # Complete setup guide
+    └── API.md                         # API documentation
+
+
+KEY FILES BY FUNCTION:
+
+Authentication Flow:
+  - backend/src/lambdas/auth_handler.py        (OAuth exchange)
+  - backend/src/core/token_manager.py          (Token storage)
+  - android/.../auth/GoogleAuthManager.kt      (Google Sign-In)
+  - android/.../data/SessionManager.kt         (Session persistence)
+
+Email Query Processing:
+  - backend/src/lambdas/query_handler.py       (HTTP handler)
+  - backend/src/core/query_processor.py        (Orchestration)
+  - backend/src/core/gmail_client.py           (Gmail API)
+  - backend/src/services/llm_service.py        (AI summarization)
+
+Data Models:
+  - android/.../data/models/Models.kt          (Kotlin data classes)
+  - backend/src/utils/response.py              (Python response models)
+
+Security:
+  - backend/src/utils/security.py              (Encryption, KMS)
+  - backend/src/utils/validators.py            (Input validation)
+  - backend/src/services/secrets_service.py    (Secrets Manager)
+
+Attachment Processing:
+  - backend/src/core/attachment_parser.py      (PDF/DOCX/TXT parsing)
+
+Infrastructure:
+  - backend/infrastructure/cloudformation-template.yaml  (AWS resources)
+  - backend/deploy.sh                          (Deployment script)
+
+Network:
+  - android/.../network/ApiService.kt          (API interface)
+  - android/.../network/NetworkModule.kt       (DI config)
+  - android/.../data/EmailRepository.kt        (API calls)
+
+
+TOTAL FILES: 40+ source files + documentation
+LINES OF CODE: ~8,000+ (backend + android)
